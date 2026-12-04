@@ -10,10 +10,10 @@
 
 Contract 已在 npm 公开发布并通过匿名安装验证。其他 SDK 的进度见上述发布状态。历史私有归档及其锁文件保持原样。
 
-契约包版本 `0.1.0-preview.7.1`，C ABI 保持 `1`。公开预览安装入口：
+契约包版本 `0.1.0-preview.7.2`，C ABI 保持 `1`。公开预览安装入口：
 
 ```sh
-npm install @weapp-container/sdk-contract@0.1.0-preview.7.1
+npm install @weapp-container/sdk-contract@0.1.0-preview.7.2
 ```
 
 本版本已在 npm 公开发布，`preview` 标签指向该版本。后续发布由 `weapp-container/sdk-contract` 的 `publish-npm.yml` 使用 trusted publishing。注册源传播期间，发布工具会等待公开元数据、归档字节和标签；若等待超时，用原始构建回执执行 `node tools/publish-npm.mjs --receipt /absolute/build.json --verify-published`，只复验公开产物，不再次上传。
@@ -24,7 +24,7 @@ npm install @weapp-container/sdk-contract@0.1.0-preview.7.1
 
 Weapp Container 各端 SDK 共用的 C ABI、TypeScript 类型、适配协议、测试 pack 和运行库下载工具。应用开发优先使用 [Android](https://github.com/weapp-container/sdk-android/blob/main/README.md)、[iOS](https://github.com/weapp-container/sdk-ios/blob/main/README.md)、[Desktop](https://github.com/weapp-container/sdk-desktop/blob/main/README.md)、[Flutter](https://github.com/weapp-container/sdk-flutter/blob/main/README.md) 或 [React Native](https://github.com/weapp-container/sdk-react-native/blob/main/README.md) SDK；本仓库主要供自研宿主、适配器及构建工具使用。
 
-已复核源码示例版本：`0.1.0-preview.7.1`，C ABI：`1`。源码按 Apache-2.0 开源，不包含运行库实现或二进制。当前运行库源码采用 Apache-2.0，分发时须保留 `RUNTIME-LICENSE` 和第三方声明。
+已复核源码示例版本：`0.1.0-preview.7.2`，C ABI：`1`。源码按 Apache-2.0 开源，不包含运行库实现或二进制。当前运行库源码采用 Apache-2.0，分发时须保留 `RUNTIME-LICENSE` 和第三方声明。
 
 <a id="start-from-current-source"></a>
 ## 维护者源码构建
@@ -123,13 +123,13 @@ int main(void) {
 <a id="retrieve-an-exact-runtime-version"></a>
 ## 按精确版本获取运行库
 
-当前 [公开锁文件](runtime-artifacts.0.1.0-preview.7.1.lock.json) 固定 `0.1.0-preview.7.1` 的归档、大小和 SHA-256，来源为主仓库 `runtime-v0.1.0-preview.7.1` Release，可匿名下载。原 [历史锁文件](runtime-artifacts.lock.json) 保持原样。
+当前 [公开锁文件](runtime-artifacts.0.1.0-preview.7.2.lock.json) 固定 `0.1.0-preview.7.2` 的归档、大小和 SHA-256，来源为主仓库 `runtime-v0.1.0-preview.7.2` Release，可匿名下载。原 [历史锁文件](runtime-artifacts.lock.json) 保持原样。
 
 在已安装此 npm 包的 Node.js 项目根目录，可按公开锁获取 iOS arm64 运行库：
 
 ```sh
 node node_modules/@weapp-container/sdk-contract/tools/runtime-artifacts.mjs \
-  --manifest node_modules/@weapp-container/sdk-contract/runtime-artifacts.0.1.0-preview.7.1.lock.json --version 0.1.0-preview.7.1 \
+  --manifest node_modules/@weapp-container/sdk-contract/runtime-artifacts.0.1.0-preview.7.2.lock.json --version 0.1.0-preview.7.2 \
   --component runtime --platform ios --arch arm64-device --abi 1 \
   --out-dir .runtime/downloads \
   --install-dir .runtime/native/aarch64-apple-ios
@@ -145,7 +145,7 @@ import { downloadRuntimeArtifact } from '@weapp-container/sdk-contract/runtime-a
 
 await downloadRuntimeArtifact({
   manifestPath: fileURLToPath(import.meta.resolve('@weapp-container/sdk-contract/runtime-artifacts.lock.json')),
-  version: '0.1.0-preview.7.1',
+  version: '0.1.0-preview.7.2',
   component: 'runtime', platform: 'ios', arch: 'arm64-device', abiVersion: 1,
   outDirectory: '.runtime/downloads',
   installDirectory: '.runtime/native/aarch64-apple-ios',
