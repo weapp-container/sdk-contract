@@ -82,7 +82,7 @@
         "path": "PUBLIC-RELEASE.md"
       },
       "reviewedChineseSummary": "公开预览发行 0.1.0-preview.7.2",
-      "reviewedChineseSha256": "8587b4c2c914541a82eedaf0e215bdef722971c5ee7c1e988318752c6c88bdc9",
+      "reviewedChineseSha256": "058192d80b39e13bbf97c8a8e6312e6f5216f1169ae15f55fae490aa054ef09f",
       "legacyHeadingIds": []
     },
     {
@@ -95,7 +95,7 @@
         "path": "README.md"
       },
       "reviewedChineseSummary": "普通用户安装 npm 包和公开运行库工具，源码目录与运行库下载改为维护者流程",
-      "reviewedChineseSha256": "045e67aa8b003e8b6d644570fee0101d2f0c51c82daf1b850c223e2f706392d8",
+      "reviewedChineseSha256": "937c448a6f41216ace1c7a75ec48ae5892bb337fff4b354ed37e220a9673d6b2",
       "legacyHeadingIds": []
     },
     {
