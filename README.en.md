@@ -10,10 +10,10 @@ The current core builder and these source examples use preview.7. Core runtime a
 
 Contract is public on npm and passed anonymous installation checks. See the release status above for the other SDKs. Historical private archives and locks retain their original identities.
 
-Contract version `0.1.0-preview.7.1`, C ABI `1`. Public preview installation:
+Contract version `0.1.0-preview.7.2`, C ABI `1`. Public preview installation:
 
 ```sh
-npm install @weapp-container/sdk-contract@0.1.0-preview.7.1
+npm install @weapp-container/sdk-contract@0.1.0-preview.7.2
 ```
 
 This version is public on npm with the `preview` tag. Future releases use trusted publishing from `weapp-container/sdk-contract` and `publish-npm.yml`. The publisher waits for registry metadata, exact archive bytes and the tag to propagate. If verification times out, run `node tools/publish-npm.mjs --receipt /absolute/build.json --verify-published` with the original receipt to verify the public artifact without uploading again.
@@ -123,13 +123,13 @@ The [runnable C ABI host consumer](examples/consumer/README.en.md) covers sessio
 <a id="按精确版本获取运行库"></a>
 ## Retrieve an exact runtime version
 
-The [public lock](runtime-artifacts.0.1.0-preview.7.1.lock.json) pins the archives, sizes and SHA-256 hashes for `0.1.0-preview.7.1` from the core `runtime-v0.1.0-preview.7.1` Release. Downloads support anonymous access. The [historical lock](runtime-artifacts.lock.json) remains unchanged.
+The [public lock](runtime-artifacts.0.1.0-preview.7.2.lock.json) pins the archives, sizes and SHA-256 hashes for `0.1.0-preview.7.2` from the core `runtime-v0.1.0-preview.7.2` Release. Downloads support anonymous access. The [historical lock](runtime-artifacts.lock.json) remains unchanged.
 
 From the root of a Node.js project with this npm package installed, retrieve the iOS arm64 runtime using the public lock:
 
 ```sh
 node node_modules/@weapp-container/sdk-contract/tools/runtime-artifacts.mjs \
-  --manifest node_modules/@weapp-container/sdk-contract/runtime-artifacts.0.1.0-preview.7.1.lock.json --version 0.1.0-preview.7.1 \
+  --manifest node_modules/@weapp-container/sdk-contract/runtime-artifacts.0.1.0-preview.7.2.lock.json --version 0.1.0-preview.7.2 \
   --component runtime --platform ios --arch arm64-device --abi 1 \
   --out-dir .runtime/downloads \
   --install-dir .runtime/native/aarch64-apple-ios
@@ -145,7 +145,7 @@ import { downloadRuntimeArtifact } from '@weapp-container/sdk-contract/runtime-a
 
 await downloadRuntimeArtifact({
   manifestPath: fileURLToPath(import.meta.resolve('@weapp-container/sdk-contract/runtime-artifacts.lock.json')),
-  version: '0.1.0-preview.7.1',
+  version: '0.1.0-preview.7.2',
   component: 'runtime', platform: 'ios', arch: 'arm64-device', abiVersion: 1,
   outDirectory: '.runtime/downloads',
   installDirectory: '.runtime/native/aarch64-apple-ios',
